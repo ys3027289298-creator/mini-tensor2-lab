@@ -1,5 +1,10 @@
 #include "repeat_interleave.h"
-void t2_repeat_interleave(const float *x, float *out, size_t n, size_t rep) {
-    /* 每个元素重复 rep 次写成了原样复制 */
-    for (size_t i = 0; i < n; i++) out[i] = x[i];
+void t2_repeat_interleave(const float *restrict x, float *restrict out, size_t n, size_t rep) {
+    /* 每个元素连续重复 rep 次，输出长度为 n * rep */
+    size_t k = 0;
+    for (size_t i = 0; i < n; i++) {
+        for (size_t r = 0; r < rep; r++) {
+            out[k++] = x[i];
+        }
+    }
 }
