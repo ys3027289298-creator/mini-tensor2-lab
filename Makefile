@@ -11,6 +11,9 @@ LDFLAGS := $(SAN)
 SRCS := $(wildcard src/*.c)
 OBJS := $(SRCS:src/%.c=build/$(MODE)/%.o)
 TESTS := $(patsubst tests/test_%.c,build/$(MODE)/test_%,$(wildcard tests/test_*.c))
+# 干净构建时 .d 尚未生成，模式规则产出的 .o 会被 make 当成中间文件在收尾删除；
+# 平台验证脚本会在 make 之后直接链接 build/$(MODE)/*.o，这里保留目标文件。
+.SECONDARY: $(OBJS)
 all: $(TESTS)
 build/$(MODE):
 	mkdir -p build/$(MODE)
